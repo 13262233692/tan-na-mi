@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: trajectory-analysis
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+trajectory:
+  upload-dir: ./uploads
+  native-lib-path: ./native
+  pca:
+    target-dimensions: 3
+    max-samples: 100000
+    max-features: 100000
+    max-memory-mb: 4096
+  tsne:
+    perplexity: 30.0
+    learning-rate: 200.0
+    max-iter: 1000
+    max-samples: 5000
+
+logging:
+  level:
+    com.tannami.trajectory: DEBUG
+    root: INFO
